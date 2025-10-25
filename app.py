@@ -4,6 +4,11 @@ import pickle
 #css styling
 st.markdown("""
 <style>
+       .block-container {
+            border: 10px solid rgba(0,250,0,1.0)
+            border-style: double;
+            padding: 20px 10px
+            border-radius: 10px}
         body{
             background-color: rgba(0,0,150,0.3);
             padding: 20px 10px;
@@ -14,11 +19,6 @@ st.markdown("""
         h1 {
             color: darkgreen:
             }
-        .block-container {
-            border: 10px solid rgba(0,250,0,1.0)
-            border-style: double;
-            padding: 20px 10px
-            border-radius: 10px}
 </style>
 """,unsafe_allow_html=True)
 #load trained random forest regression model
@@ -52,3 +52,4 @@ if st.button("Predict Price"):
     data = np.array([[oprice,kms,age,fuel[0],fuel[1],fuel[2],transmission_vals[0],transmission_vals[1]]])
     result = np.round(model.predict(data))
     st.success(f"Predicted Car Price:Rps.{result[0]:,.0f}")
+
